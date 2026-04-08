@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Your Design - Marketplace Jasa DKV</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #F5F5F5;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #FF6B9D, #4ECDC4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .nav-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #FF6B9D, #4ECDC4);
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 107, 157, 0.4);
+        }
+
+        .nav-icon:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(255, 107, 157, 0.6);
+        }
+
+        /* Main Container */
+        .container {
+            min-height: 100vh;
+            padding-top: 80px;
+            padding-bottom: 100px;
+            opacity: 1;
+            transition: opacity 0.3s ease;
+        }
+
+        .hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 3rem 5%;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #333, #666);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #666;
+            font-weight: 400;
+            margin-bottom: 3rem;
+        }
+
+        /* Categories */
+        .categories {
+            padding: 2rem 5%;
+        }
+
+        .category-section {
+            margin-bottom: 4rem;
+        }
+
+        .category-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            color: #333;
+        }
+
+        .cards-container {
+            display: flex;
+            gap: 1.5rem;
+            overflow-x: auto;
+            padding: 1rem 0;
+            scroll-behavior: smooth;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        .cards-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .card {
+            min-width: 280px;
+            background: white;
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        .card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 1rem;
+        }
+
+        .card h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .designer {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #FF6B9D;
+            margin-bottom: 1rem;
+        }
+
+        .order-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #FF6B9D, #4ECDC4);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .order-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 20px rgba(255, 107, 157, 0.4);
+        }
+
+        /* Portfolio Gallery */
+        .portfolio {
+            padding: 2rem 5%;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .portfolio-item {
+            height: 200px;
+            background: linear-gradient(135deg, #FF6B9D, #4ECDC4);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+            position: relative;
+        }
+
+        .add-portfolio {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #FF6B9D, #4ECDC4);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(255, 107, 157, 0.4);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .add-portfolio:hover {
+            transform: scale(1.1);
+        }
+
+        /* Popups */
+        .popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .popup.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .popup-content {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 25px;
+            max-width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            transform: scale(0.7) translateY(50px);
+            transition: all 0.3s ease;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.3);
+        }
+
+        .popup.active .popup-content {
+            transform: scale(1) translateY(0);
+        }
+
+        .close-popup {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            font-size: 1.5rem;
+            color: #999;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .close-popup:hover {
+            color: #333;
+        }
+
+        /* Login Popup */
+        .login-form {
+            text-align: center;
+            max-width: 400px;
+        }
+
+        .login-form h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #FF6B9D, #4ECDC4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #eee;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #FF6B9D;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #FF6B9D, #4ECDC4);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Payment Popup */
+        .payment-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .payment-option {
+            padding: 1.5rem;
+            border: 3px solid #eee;
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .payment-option:hover,
+        .payment-option.selected {
+            border-color: #FF6B9D;
+            background: rgba(255, 107, 157, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .payment-option i {
+            font-size: 2rem;
+            color: #FF6B9D;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Chat Section */
+        .chat-section {
+            padding: 2rem 5%;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .chat-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .chat-item {
+            padding: 1.5rem;
+            background: white;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .chat-item:hover {
+            transform: translateY(-3px);
+        }
+
+        .chat-messages {
+            height: 400px;
+            overflow-y: auto;
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            display: none;
+        }
+
+        .chat-messages.active {
+            display: block;
+        }
+
+        .message {
+            margin-bottom: 1rem;
+            padding: 1rem;
+            border-radius: 12px;
+            max-width: 70%;
+        }
+
+        .message.sent {
+            background: linear-gradient(135deg, #FF6B9D, #4ECDC4);
+            color: white;
+            margin-left: auto;
+        }
+
+        .message.received {
+            background: #f0f0f0;
+            color: #333;
+        }
+
+        .message-input {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .message-input input {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #eee;
+            border-radius: 25px;
+        }
+
+        .send-btn {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #FF6B9D, #4ECDC4);
+            border: none;
+            border-radius: 50%;
+            color: white;
+            cursor: pointer;
+        }
+
+        /* Profile Popup */
+        .profile-info {
+            text-align: center;
+        }
+
+        .profile-info h2 {
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .email {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+            color: #666;
+        }
+
+        /* Success Animation */
+        .success-animation {
+            text-align: center;
+            padding: 3rem;
+        }
+
+        .checkmark {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: block;
+            stroke-width: 4;
+            stroke: #4ECDC4;
+            stroke-miterlimit: 10;
+            margin: 0 auto 2rem;
+            stroke-dasharray: 48;
+            stroke-dashoffset: 48;
+            animation: checkmark 0.5s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+        }
+
+        @keyframes checkmark {
+            to {
+                stroke-dashoffset: -48;
+                transform: scale(1);
+            }
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 1rem 5%;
+            }
+
+            .hero {
+                padding: 2rem 5%;
+            }
+
+            .cards-container {
+                gap: 1rem;
+            }
+
+            .card {
+                min-width: 260px;
+            }
+
+            .popup-content {
+                margin: 1rem;
+                padding: 2rem 1.5rem;
+            }
+        }
+
+        /* File Upload */
+        .file-upload {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">Find Your Design</div>
+        <div class="nav-icons">
+            <div class="nav-icon" id="chatIcon">
+                <i class="fas fa-comments"></i>
+            </div>
+            <div class="nav-icon" id="profileIcon">
+                <i class="fas fa-user"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container" id="mainContainer">
+        <!-- Hero Section -->
+        <section class="hero">
+            <h1>Temukan Jasa Desain Terbaik</h1>
+            <p>Hubungkan freelancer DKV dengan klien dalam 1 klik</p>
+        </section>
+
+        <!-- Categories -->
+        <section class="categories">
+            <div class="category-section">
+                <h2 class="category-title">Poster Design</h2>
+                <div class="cards-container">
+                    <div class="card" onclick="openPayment()">
+                        <img src="https://images.unsplash.com/photo-1516321310764-9f3c9619d7d7?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Poster">
+                        <h3>Event Poster</h3>
+                        <p class="designer">by Rina Desain</p>
+                        <div class="price">Rp 250.000</div>
+                        <button class="order-btn">Order Jasa</button>
+                    </div>
+                    <div class="card" onclick="openPayment()">
+                        <img src="https://images.unsplash.com/photo-1618063814375-f4f52ec11b8f?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Poster">
+                        <h3>Social Media Poster</h3>
+                        <p class="designer">by Adi Creative</p>
+                        <div class="price">Rp 180.000</div>
+                        <button class="order-btn">Order Jasa</button>
+                    </div>
+                    <div class="card" onclick="openPayment()">
+                        <img src="https://images.unsplash.com/photo-1620483706784-89ca4bd4be4b?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Poster">
+                        <h3>Promo Poster</h3>
+                        <p class="designer">by Sari Grafis</p>
+                        <div class="price">Rp 300.000</div>
+                        <button class="order-btn">Order Jasa</button>
+                    </div>
+                    <div class="card" onclick="openPayment()">
+                        <img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Poster">
+                        <h3>Wedding Poster</h3>
+                        <p class="designer">by Budi Art</p>
+                        <div class="price">Rp 350.000</div>
+                        <button class="order-btn">Order Jasa</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="category-section">
+                <h2 class="category-title">Logo Design</h2>
+                <div class="cards-container">
+                    <div class="card" onclick="openPayment()">
+                        <img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?ixlib=rb-4.0.3&auto=format
